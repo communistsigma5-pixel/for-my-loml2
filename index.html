@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>To My Whole World - Malak</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Password Screen -->
+    <div id='passwordScreen'>
+        <div class='card fade-in'>
+            <h2>🔒 Guarded by Love</h2>
+            <p>Enter the password to unlock my feelings for you...</p>
+            <input id='password' type='password' placeholder="Type it here, beautiful...">
+            <button onclick='checkPassword()'>Unlock My Heart 🔑</button>
+            <p id='error'></p>
+        </div>
+    </div>
+
+    <!-- Overlay Screen -->
+    <div id="overlay">
+        <div class="card fade-in">
+            <h1>✨ Hey Malak! ✨</h1>
+            <p>I built a magical world just for you. Every single corner here represents how much I adore you. Turn your sound up and let's go! 🎵</p>
+            <button onclick="start()">Enter Our Magical Space 💖</button>
+        </div>
+    </div>
+
+    <!-- Floating Elements Container -->
+    <div class="hearts"></div>
+
+    <!-- Main Content Container -->
+    <main id="main" class="hide">
+        
+        <!-- Welcome Intro -->
+        <section id="introCard" class="card fade-in">
+            <h2>Welcome, My Soulmate 🌸</h2>
+            <p id='text'></p>
+            <button id="startQuizBtn" class="hide" onclick='playSound("pop"); nextQuestion(1)'>Let the Fun Start! 🚀</button>
+        </section>
+
+        <!-- Question 1 -->
+        <section id="q1" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 1/10 • Cute Vibes</span>
+            <h3>Do you know what my favorite sight in the entire world is? 👀</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerCorrect('q1', 2)">The stars at midnight 🌌</button>
+                <button onclick="triggerSpecial('q1', 2)">Your smile when you laugh at my dumb jokes 🥰</button>
+            </div>
+        </section>
+
+        <!-- Question 2 -->
+        <section id="q2" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 2/10 • The Scale</span>
+            <h3>Can you guess exactly how much space you occupy in my heart? 🧸</h3>
+            <div class="btn-group-vertical">
+                <button onclick="fillLoveMeter()">A huge part of it! ❤️</button>
+                <button onclick="fillLoveMeter()">It's entirely yours, no space left! 🌍✨</button>
+            </div>
+            <div id="loveMeterContainer" class="hide">
+                <div id="loveMeterBar">0%</div>
+            </div>
+        </section>
+
+        <!-- Question 3 (Your Special Joking Request) -->
+        <section id="q3" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 3/10 • The Ultimate Choice</span>
+            <h3>Let's settle this... Who do you love more? 🤔</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerCorrect('q3', 4)">Me, without a doubt! 💖</button>
+                <button id="jokingBtn" onclick="triggerCorrect('q3', 4)">Malak or Toly? (Just kidding! 😜)</button>
+            </div>
+        </section>
+
+        <!-- Question 4 -->
+        <section id="q4" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 4/10 • Telepathy</span>
+            <h3>If I could grant you one superpower right now, what would it be? ⚡</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerCorrect('q4', 5)">Flying to the clouds ☁️</button>
+                <button onclick="triggerSpecial('q4', 5)">The ability to teleport right next to me instantly 🫂</button>
+            </div>
+        </section>
+
+        <!-- Question 5 -->
+        <section id="q5" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 5/10 • Mood Booster</span>
+            <h3>What is my absolute favorite therapy when I'm having a rough day? 🍫</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerSpecial('q5', 6)">Hearing your sweet voice 📞❤️</button>
+                <button onclick="triggerCorrect('q5', 6)">Eating a whole pizza 🍕</button>
+            </div>
+        </section>
+
+        <!-- Question 6 -->
+        <section id="q6" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 6/10 • Cosmic Connection</span>
+            <h3>Do you believe that some souls are destined to find each other? ✨</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerSpecial('q6', 7)">Yes, meeting you proved it to me 🥺</button>
+                <button onclick="triggerCorrect('q6', 7)">Absolutely, 100%! ♾️</button>
+            </div>
+        </section>
+
+        <!-- Question 7 -->
+        <section id="q7" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 7/10 • Dream Life</span>
+            <h3>If we could build a small house anywhere, where would you choose? 🏡</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerCorrect('q7', 8)">A cottage deep in a magical forest 🌲</button>
+                <button onclick="triggerCorrect('q7', 8)">A cozy villa right on the beach 🌊</button>
+            </div>
+        </section>
+
+        <!-- Question 8 -->
+        <section id="q8" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 8/10 • Little Things</span>
+            <h3>What makes my phone the happiest device in the universe? 📱</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerSpecial('q8', 9)">A popup notification showing your name 💬</button>
+                <button onclick="triggerCorrect('q8', 9)">Being fully charged 🔋😂</button>
+            </div>
+        </section>
+
+        <!-- Question 9 -->
+        <section id="q9" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 9/10 • Forever?</span>
+            <h3>Promise me you will hold my hand through all the ups and downs? 🔐</h3>
+            <div class="btn-group-vertical">
+                <button onclick="triggerSpecial('q9', 10)">I promise, forever and ever! ♾️❤️</button>
+                <button id="escapeNoBtn">No way 🏃‍♀️</button>
+            </div>
+        </section>
+
+        <!-- Question 10 -->
+        <section id="q10" class="card fade-in hide quiz-card">
+            <span class="q-num">Stage 10/10 • The Finish Line</span>
+            <h3>Are you ready to see what's hidden inside my heart for you? 💌</h3>
+            <div class="btn-group-vertical">
+                <button onclick="showFinalLetter()">Open My Final Letter 🔐💖</button>
+            </div>
+        </section>
+
+        <!-- Final Message Letter -->
+        <section id="finalLetter" class="card fade-in hide">
+            <h2>You Are My Whole Universe 🌌🤍</h2>
+            <div class="letter-box">
+                <p>Malak, you aren't just a part of my life; you are the melody to my song, the smile on my face, and my safest harbor. Thank you for filling my days with your irreplaceable light.</p>
+                <p>I promise to love you, cherish you, annoy you playfully, and stand by you through every single chapter of our lives. You are, and always will be, my ultimate favorite person. Happy journey with me! 💖♾️</p>
+            </div>
+            <div class="sparkles">✨🌸✨🌸✨</div>
+        </section>
+
+    </main>
+
+    <!-- Background Audio Elements -->
+    <audio id="bgMusic" loop>
+        <source src="Apocalypse - Cigarettes After Sex(MP3_160K).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Audio Synthesizer for Cute Sound Effects via Web Audio API -->
+    <script>
+        // Web Audio API generator to ensure cute sounds play without needing extra asset files!
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            const now = audioCtx.currentTime;
+            
+            if (type === 'pop') {
+                // Cute button pop / click sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            } else if (type === 'sparkle' || type === 'correct') {
+                // Cute magical twinkle / success chime
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.setValueAtTime(900, now + 0.08);
+                osc.frequency.setValueAtTime(1200, now + 0.16);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } else if (type === 'meter') {
+                // Continuous cute bubbly blip for the counter
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800 + Math.random() * 300, now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.05);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            }
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

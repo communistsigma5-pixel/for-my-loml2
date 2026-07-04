@@ -1,0 +1,186 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffdcdb, #fff0f5, #e8f5e9);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 35px;
+    border-radius: 24px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(255, 64, 129, 0.18);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+h1, h2, h3 {
+    color: #c2185b;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #4f4f4f;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+button {
+    padding: 14px 28px;
+    border: 0;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff4081, #ff80ab);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 0;
+    width: 100%;
+    box-sizing: border-box;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    box-shadow: 0 6px 16px rgba(255, 64, 129, 0.3);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(255, 64, 129, 0.45);
+}
+
+.hide {
+    display: none !important;
+}
+
+.btn-group-vertical {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.q-num {
+    font-size: 0.85rem;
+    color: #ff4081;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Love Meter Graphic */
+#loveMeterContainer {
+    width: 100%;
+    background-color: #ffe4ec;
+    border-radius: 20px;
+    margin: 20px 0 10px 0;
+    border: 1px solid #f8bbd0;
+    overflow: hidden;
+}
+
+#loveMeterBar {
+    width: 0%;
+    height: 32px;
+    background: linear-gradient(45deg, #f50057, #ff4081);
+    text-align: center;
+    line-height: 32px;
+    color: white;
+    font-weight: bold;
+    border-radius: 20px;
+    transition: width 0.04s linear;
+    font-size: 0.95rem;
+}
+
+/* Floating Hearts & Stars */
+.hearts span {
+    position: fixed;
+    bottom: -60px;
+    animation: floatUp 5.5s linear forwards;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.8; }
+    88% { opacity: 0.8; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Cute Visual Flash Effects */
+.flash-sparkle {
+    background: rgba(255, 243, 224, 0.96) !important;
+    border-color: #ffd54f !important;
+    transform: scale(1.02);
+}
+
+#passwordScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffccd5, #fff5f7);
+    display: grid;
+    place-items: center;
+    z-index: 9999;
+}
+
+#passwordScreen input {
+    padding: 15px;
+    width: 90%;
+    max-width: 290px;
+    border: 2px solid #ffa4b6;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 1.05rem;
+    outline: none;
+    margin-bottom: 15px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+}
+
+#passwordScreen input:focus {
+    border-color: #c2185b;
+}
+
+#error {
+    color: #d32f2f;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.letter-box {
+    background: rgba(255, 240, 245, 0.75);
+    border-left: 5px solid #e91e63;
+    padding: 20px;
+    text-align: left;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.sparkles {
+    font-size: 1.4rem;
+    margin-top: 15px;
+    letter-spacing: 6px;
+    animation: bounce 1.5s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+.fade-in {
+    animation: fadeInEffect 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes fadeInEffect {
+    from { opacity: 0; transform: scale(0.96) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
